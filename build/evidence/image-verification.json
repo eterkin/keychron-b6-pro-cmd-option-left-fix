@@ -1,0 +1,82 @@
+{
+  "known_good": {
+    "sha256": "b13e5c82545de4247189c179955aae9dae58cf2a0d267ca82cdfdda27f1eb18a",
+    "bytes": 438784,
+    "blocks": 857,
+    "payload_sha256": "89cc0636d25057f0f35cc43db4749ebc6b9a659cf31af1a7b5a89566a282534a",
+    "start": "0x1000",
+    "end_exclusive": "0x36900",
+    "family": "0xada52840",
+    "initial_sp": "0x2000f670",
+    "reset_vector": "0xd849",
+    "usb_descriptors": [
+      {
+        "address": "0x36708",
+        "vid": "0x3434",
+        "pid": "0x76b",
+        "bcdDevice": "0x302"
+      }
+    ]
+  },
+  "experimental": {
+    "sha256": "9528a1c6ffcc1249659ddeec6ffa4d24e80b83cc625f47f1111007c0335ad2da",
+    "bytes": 444416,
+    "blocks": 868,
+    "payload_sha256": "181d08470f3437bd82e693032d6c6978acadf4b2d7cd6b48aefb15bc9873bbfc",
+    "start": "0x1000",
+    "end_exclusive": "0x37400",
+    "family": "0xada52840",
+    "initial_sp": "0x2000f0e0",
+    "reset_vector": "0xb645",
+    "elf_load_segments": [
+      {
+        "start": "0x1000",
+        "end_exclusive": "0x33994"
+      },
+      {
+        "start": "0x33994",
+        "end_exclusive": "0x37318"
+      }
+    ],
+    "usb_descriptors": [
+      {
+        "address": "0x37218",
+        "vid": "0x3434",
+        "pid": "0x76b",
+        "bcdDevice": "0x302"
+      }
+    ],
+    "binary_bytes": 221976,
+    "binary_sha256": "3476a783ae0299a0da92bd8fe22d341a2e6719c2fc1eeb11b3fb4a5f21f43ff0",
+    "checked_config": {
+      "SHIELD_KEYCHRON_B6_US_N": "y",
+      "USB_DEVICE_VID": "0x3434",
+      "USB_DEVICE_PID": "0x076B",
+      "BT_DIS_PNP_VID": "0x3434",
+      "BT_DIS_PNP_PID": "0x076B",
+      "ADAPATIVE_NKRO": "y",
+      "EN_FIX_CAPS_ALT_DEL": "y",
+      "BT_DIS_FW_REV_STR": "\"v1.0.91-cmdleft2\"",
+      "SOC_NRF52840_QIAA": "y",
+      "ZMK_USB": "y",
+      "ZMK_BLE": "y",
+      "ZMK_NRF_24G": "y",
+      "ZMK_NRF_24G_ECB": "y",
+      "BT_BAS": "y",
+      "ZMK_BATTERY": "y",
+      "ZMK_BATTERY_REPORTING": "y",
+      "USE_DT_CODE_PARTITION": "y",
+      "FLASH_LOAD_OFFSET": "0x1000",
+      "FLASH_LOAD_SIZE": "0xd3000",
+      "BUILD_OUTPUT_UF2": "y",
+      "BUILD_OUTPUT_UF2_FAMILY_ID": "\"0xada52840\""
+    }
+  },
+  "verified_no_writes_to": [
+    "MBR [0x0,0x1000)",
+    "settings [0xD4000,0xF4000)",
+    "bootloader [0xF4000,0x100000)",
+    "UICR"
+  ],
+  "limitations": "Static image checks and host simulation, not on-device runtime validation."
+}

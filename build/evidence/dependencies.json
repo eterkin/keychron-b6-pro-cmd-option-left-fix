@@ -1,0 +1,230 @@
+[
+  {
+    "name": "zephyr",
+    "url": "https://github.com/zmkfirmware/zephyr",
+    "path": "zephyr",
+    "revision": "1ae0eb5ce8adafcec993e6fb8f4eeb6f818a7772"
+  },
+  {
+    "name": "canopennode",
+    "url": "https://github.com/zephyrproject-rtos/canopennode",
+    "path": "modules/lib/canopennode",
+    "revision": "53d3415c14d60f8f4bfca54bfbc5d5a667d7e724"
+  },
+  {
+    "name": "chre",
+    "url": "https://github.com/zephyrproject-rtos/chre",
+    "path": "modules/lib/chre",
+    "revision": "ef76d3456db07e4959df555047d6962279528c8d"
+  },
+  {
+    "name": "cmsis",
+    "url": "https://github.com/zephyrproject-rtos/cmsis",
+    "path": "modules/hal/cmsis",
+    "revision": "093de61c2a7d12dc9253daf8692f61f793a9254a"
+  },
+  {
+    "name": "fatfs",
+    "url": "https://github.com/zephyrproject-rtos/fatfs",
+    "path": "modules/fs/fatfs",
+    "revision": "a30531af3a95a9a3ea7d771ea8a578ebfed45514"
+  },
+  {
+    "name": "hal_atmel",
+    "url": "https://github.com/zephyrproject-rtos/hal_atmel",
+    "path": "modules/hal/atmel",
+    "revision": "1d237f2e2f262751975b6da6e03af569b2b49b2b"
+  },
+  {
+    "name": "hal_espressif",
+    "url": "https://github.com/zephyrproject-rtos/hal_espressif",
+    "path": "modules/hal/espressif",
+    "revision": "2cb20ac6c5b25f3c91b35e7997451db47030b7cb"
+  },
+  {
+    "name": "hal_gigadevice",
+    "url": "https://github.com/zephyrproject-rtos/hal_gigadevice",
+    "path": "modules/hal/gigadevice",
+    "revision": "dd0e0322474462b58059e6fedaf1d67d2a0864d0"
+  },
+  {
+    "name": "hal_nordic",
+    "url": "https://github.com/zephyrproject-rtos/hal_nordic",
+    "path": "modules/hal/nordic",
+    "revision": "249199ec5a5c31d170659921048764e96d05cc0e"
+  },
+  {
+    "name": "hal_nuvoton",
+    "url": "https://github.com/zephyrproject-rtos/hal_nuvoton",
+    "path": "modules/hal/nuvoton",
+    "revision": "b4d31f33238713a568e23618845702fadd67386f"
+  },
+  {
+    "name": "hal_quicklogic",
+    "url": "https://github.com/zephyrproject-rtos/hal_quicklogic",
+    "path": "modules/hal/quicklogic",
+    "revision": "b3a66fe6d04d87fd1533a5c8de51d0599fcd08d0"
+  },
+  {
+    "name": "hal_renesas",
+    "url": "https://github.com/zephyrproject-rtos/hal_renesas",
+    "path": "modules/hal/renesas",
+    "revision": "468d3f2146d18c7f86a4640fc641cc1d20a4a100"
+  },
+  {
+    "name": "hal_rpi_pico",
+    "url": "https://github.com/zephyrproject-rtos/hal_rpi_pico",
+    "path": "modules/hal/rpi_pico",
+    "revision": "a094c060e0c2d43c7f9d8f5c06cc0665117e0c18"
+  },
+  {
+    "name": "hal_stm32",
+    "url": "https://github.com/zephyrproject-rtos/hal_stm32",
+    "path": "modules/hal/stm32",
+    "revision": "642e199c59828137dc6b1c7044a289d4269886d1"
+  },
+  {
+    "name": "hal_telink",
+    "url": "https://github.com/zephyrproject-rtos/hal_telink",
+    "path": "modules/hal/telink",
+    "revision": "38573af589173259801ae6c2b34b7d4c9e626746"
+  },
+  {
+    "name": "hal_wurthelektronik",
+    "url": "https://github.com/zephyrproject-rtos/hal_wurthelektronik",
+    "path": "modules/hal/wurthelektronik",
+    "revision": "24ca9873c3d608fad1fea0431836bc8f144c132e"
+  },
+  {
+    "name": "libmetal",
+    "url": "https://github.com/zephyrproject-rtos/libmetal",
+    "path": "modules/hal/libmetal",
+    "revision": "2f586b4f1276fb075ee145421bdf6cbe5403aa41"
+  },
+  {
+    "name": "liblc3",
+    "url": "https://github.com/zephyrproject-rtos/liblc3",
+    "path": "modules/lib/liblc3",
+    "revision": "448f3de31f49a838988a162ef1e23a89ddf2d2ed"
+  },
+  {
+    "name": "littlefs",
+    "url": "https://github.com/zephyrproject-rtos/littlefs",
+    "path": "modules/fs/littlefs",
+    "revision": "ca583fd297ceb48bced3c2548600dc615d67af24"
+  },
+  {
+    "name": "lvgl",
+    "url": "https://github.com/zmkfirmware/lvgl",
+    "path": "modules/lib/gui/lvgl",
+    "revision": "70a7849726be8375e3d941153dc417823ea7f355"
+  },
+  {
+    "name": "lz4",
+    "url": "https://github.com/zephyrproject-rtos/lz4",
+    "path": "modules/lib/lz4",
+    "revision": "8e303c264fc21c2116dc612658003a22e933124d"
+  },
+  {
+    "name": "mbedtls",
+    "url": "https://github.com/zephyrproject-rtos/mbedtls",
+    "path": "modules/crypto/mbedtls",
+    "revision": "7fed49c9b9f983ad6416986661ef637459723bcb"
+  },
+  {
+    "name": "mipi-sys-t",
+    "url": "https://github.com/zephyrproject-rtos/mipi-sys-t",
+    "path": "modules/debug/mipi-sys-t",
+    "revision": "0d521d8055f3b2b4842f728b0365d3f0ece9c37f"
+  },
+  {
+    "name": "nanopb",
+    "url": "https://github.com/zephyrproject-rtos/nanopb",
+    "path": "modules/lib/nanopb",
+    "revision": "dc4deed54fd4c7e1935e3b6387eedf21bb45dc38"
+  },
+  {
+    "name": "nrf_hw_models",
+    "url": "https://github.com/zephyrproject-rtos/nrf_hw_models",
+    "path": "modules/bsim_hw_models/nrf_hw_models",
+    "revision": "65bc5305d432c08e24a3f343006d1e7deaff4908"
+  },
+  {
+    "name": "open-amp",
+    "url": "https://github.com/zephyrproject-rtos/open-amp",
+    "path": "modules/lib/open-amp",
+    "revision": "8d53544871e1f300c478224faca6be8384ab0d04"
+  },
+  {
+    "name": "picolibc",
+    "url": "https://github.com/zephyrproject-rtos/picolibc",
+    "path": "modules/lib/picolibc",
+    "revision": "04ada5951cbaf8e7b17f8226ce31cb6837c28ba7"
+  },
+  {
+    "name": "segger",
+    "url": "https://github.com/zephyrproject-rtos/segger",
+    "path": "modules/debug/segger",
+    "revision": "d4e568a920b4bd087886170a5624c167b2d0665e"
+  },
+  {
+    "name": "tflite-micro",
+    "url": "https://github.com/zephyrproject-rtos/tflite-micro",
+    "path": "modules/lib/tflite-micro",
+    "revision": "9156d050927012da87079064db59d07f03b8baf6"
+  },
+  {
+    "name": "tinycbor",
+    "url": "https://github.com/zephyrproject-rtos/tinycbor",
+    "path": "modules/lib/tinycbor",
+    "revision": "9e1f34bc08123aaad7666d3652aaa839e8178b3b"
+  },
+  {
+    "name": "tinycrypt",
+    "url": "https://github.com/zephyrproject-rtos/tinycrypt",
+    "path": "modules/crypto/tinycrypt",
+    "revision": "3e9a49d2672ec01435ffbf0d788db6d95ef28de0"
+  },
+  {
+    "name": "TraceRecorderSource",
+    "url": "https://github.com/zephyrproject-rtos/TraceRecorderSource",
+    "path": "modules/debug/TraceRecorder",
+    "revision": "9893bf1cf649a2c4ee2e27293f887994f3d0da5b"
+  },
+  {
+    "name": "trusted-firmware-a",
+    "url": "https://github.com/zephyrproject-rtos/trusted-firmware-a",
+    "path": "modules/tee/tf-a/trusted-firmware-a",
+    "revision": "d29cddecde614d81cbec1fb0086cdaebd77d3575"
+  },
+  {
+    "name": "tf-m-tests",
+    "url": "https://github.com/zephyrproject-rtos/tf-m-tests",
+    "path": "modules/tee/tf-m/tf-m-tests",
+    "revision": "c99a86b295c4887520da9d8402566d7f225c974e"
+  },
+  {
+    "name": "psa-arch-tests",
+    "url": "https://github.com/zephyrproject-rtos/psa-arch-tests",
+    "path": "modules/tee/tf-m/psa-arch-tests",
+    "revision": "f4fc2442b8e29e2a03d9899e46e5a3ea3df8c2c9"
+  },
+  {
+    "name": "uoscore-uedhoc",
+    "url": "https://github.com/zephyrproject-rtos/uoscore-uedhoc",
+    "path": "modules/lib/uoscore-uedhoc",
+    "revision": "e8920192b66db4f909eb9cd3f155d5245c1ae825"
+  },
+  {
+    "name": "zcbor",
+    "url": "https://github.com/zephyrproject-rtos/zcbor",
+    "path": "modules/lib/zcbor",
+    "revision": "a0d6981f14d4001d6f0d608d1a427f9bc6bb6d02"
+  },
+  {
+    "name": "zscilib",
+    "url": "https://github.com/zephyrproject-rtos/zscilib",
+    "path": "modules/lib/zscilib",
+    "revision": "ca070ddabdaf67175a2da901d0bd62e8899371c5"
+  }
+]

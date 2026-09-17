@@ -1,0 +1,119 @@
+diff --git a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf b/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf
+index 2348e11..5a78e49 100644
+--- a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf
++++ b/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf
+@@ -3,7 +3,7 @@ CONFIG_USB_DEVICE_PID=0x076B
+ CONFIG_BT_DIS_PNP_VID=0x3434
+ CONFIG_BT_DIS_PNP_PID=0x076B
+ CONFIG_BT_DIS_PNP_VER=0x0101
+-CONFIG_BT_DIS_FW_REV_STR="v1.0.1"
++CONFIG_BT_DIS_FW_REV_STR="v1.0.91-cmdleft2"
+ CONFIG_BT_DIS_HW_REV_STR="v1.0.1"
+ CONFIG_BT_DIS_SERIAL_NUMBER_STR="SN2025013114230078"
+ 
+diff --git a/app/module/drivers/kscan/kscan_gpio_matrix.c b/app/module/drivers/kscan/kscan_gpio_matrix.c
+index a8a0db3..a41b047 100644
+--- a/app/module/drivers/kscan/kscan_gpio_matrix.c
++++ b/app/module/drivers/kscan/kscan_gpio_matrix.c
+@@ -299,7 +299,42 @@ extern uint8_t caps_alt_del_pressed;
+ extern bool fix_ctrl_shift_tab_en;
+ extern uint8_t ctrl_shift_tab_pressed;
+ extern bool fix_option_cmd_left;
+-bool fix_caps_alt_del_check(uint8_t row,uint8_t col)
++#if defined(CONFIG_SHIELD_KEYCHRON_B6_US_N)
++BUILD_ASSERT(CONFIG_USB_DEVICE_VID == 0x3434 && CONFIG_USB_DEVICE_PID == 0x076B,
++             "B6 Pro 2025 ANSI ghost exception requires USB 3434:076B");
++extern bool keyboard_os_is_mac(void);
++
++/* This diode-less rectangle cannot distinguish Left from Page Down. Only
++ * prefer Left when both left modifiers were already reported, in Mac mode,
++ * and no other matrix keys are sensed. All other ghosts retain protection.
++ * rows[] is indexed by column; bits follow the sorted input list, not
++ * devicetree row numbers. Translate the two rows through that list.
++ */
++static bool b6_usn_option_cmd_left_check(const struct device *dev) {
++    const struct kscan_matrix_config *config = dev->config;
++    const struct kscan_matrix_data *data = dev->data;
++    if (!keyboard_os_is_mac() || config->rows != 8 || config->cols != 18 ||
++        config->diode_direction != KSCAN_COL2ROW || data->inputs.len != 8) {
++        return false;
++    }
++    uint32_t rectangle_rows = 0;
++    for (size_t input = 0; input < data->inputs.len; input++) {
++        const size_t row = data->inputs.gpios[input].index;
++        if (row == 3 || row == 6) {
++            rectangle_rows |= BIT(input);
++        }
++    }
++    for (size_t col = 0; col < config->cols; col++) {
++        const uint32_t expected = (col == 10 || col == 17) ? rectangle_rows : 0;
++        if (data->rows[col] != expected) {
++            return false;
++        }
++    }
++    return true;
++}
++#endif
++
++bool fix_caps_alt_del_check(const struct device *dev, uint8_t row,uint8_t col)
+ {
+     bool ret = false;
+     if(fix_caps_alt_del_en)
+@@ -362,7 +397,11 @@ bool fix_caps_alt_del_check(uint8_t row,uint8_t col)
+     }
+     else if(fix_option_cmd_left)
+     {
+-        if(row==3 && col==17) //OUT left
++        if(row==3 && col==17 //OUT left
++#if defined(CONFIG_SHIELD_KEYCHRON_B6_US_N)
++           && b6_usn_option_cmd_left_check(dev)
++#endif
++        )
+         {
+             LOG_ERR("fix_option_cmd_left_check send r:%d,c:%d",row,col);
+             ret = true;
+@@ -469,7 +508,7 @@ static int kscan_matrix_read(const struct device *dev) {
+                         SET_BIT(prev_ghosted_keys,index);
+                         LOG_ERR("skip index:%d,r:%d,c:%d,count:%d",index,r,c,ghost_count);
+                     #ifdef CONFIG_EN_FIX_CAPS_ALT_DEL  
+-                        if(fix_caps_alt_del_check(r,c))
++                        if(fix_caps_alt_del_check(dev,r,c))
+                         {
+                             CLEAR_BIT(prev_ghosted_keys,index);
+                             LOG_ERR("fix_caps_alt_del_en send index:%d,r:%d,c:%d",index,r,c);
+diff --git a/app/src/version.h b/app/src/version.h
+index 948bc98..1aea124 100644
+--- a/app/src/version.h
++++ b/app/src/version.h
+@@ -52,7 +52,7 @@
+ #elif CONFIG_SHIELD_KEYCHRON_B6_US_N
+ #define VERSION_MAJOR   1
+ #define VERSION_MINOR   0
+-#define PATCHLEVEL  	1
++#define PATCHLEVEL  	91
+ #elif CONFIG_SHIELD_KEYCHRON_B6_JIS_N
+ #define VERSION_MAJOR   1
+ #define VERSION_MINOR   0
+@@ -67,7 +67,11 @@
+ #define PATCHLEVEL  	0
+ #endif 
+ #define VERSION_TWEAK   0
++#if CONFIG_SHIELD_KEYCHRON_B6_US_N
++#define EXTRAVERSION   "cmdleft2"
++#else
+ #define EXTRAVERSION   "ZK"
++#endif
+ 
+ #define ZMK_VERSION  (VERSION_MAJOR<<16| VERSION_MINOR<<8 | PATCHLEVEL)//0x00010209
+ // #define VIA_FIRMWARE_VERSION ZMK_VERSION
+diff --git a/app/boards/shields/keychron/Kconfig.shield b/app/boards/shields/keychron/Kconfig.shield
+new file mode 100644
+index 0000000..ea4dd4b
+--- /dev/null
++++ b/app/boards/shields/keychron/Kconfig.shield
+@@ -0,0 +1,5 @@
++# SPDX-License-Identifier: MIT
++
++# Zephyr 3.2 discovers Kconfig.shield only one directory below shields/.
++# Load the existing B6 Pro 2025 ANSI definition from its nested directory.
++rsource "b6n/us/Kconfig.shield"

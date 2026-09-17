@@ -1,0 +1,38 @@
+{
+  "source_repository": "https://github.com/Keychron/zmk",
+  "source_commit": "c284513085c005edf5f9a52b28c8090cc6ed01d2",
+  "zephyr_commit": "1ae0eb5ce8adafcec993e6fb8f4eeb6f818a7772",
+  "board": "keychron",
+  "shield": "keychron_b6_usn",
+  "sdk": "Zephyr SDK 0.15.2 macos-aarch64 / GCC 12.1.0",
+  "sdk_archive_sha256": {
+    "zephyr-sdk-0.15.2_macos-aarch64_minimal.tar.gz": "266c5f2d27f54c627eee6e469de8c7899713c831455af0fa8e25f9bd3f8727d3",
+    "toolchain_macos-aarch64_arm-zephyr-eabi.tar.gz": "af7463e9224ebb215c6b854054b97fb51104b870f0189173d2951a1a6ddc8e1f"
+  },
+  "custom_source_files": [
+    "app/module/drivers/kscan/kscan_gpio_matrix.c",
+    "app/src/version.h",
+    "app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf",
+    "app/boards/shields/keychron/Kconfig.shield"
+  ],
+  "vendor_patch_files": [
+    "zephyr/drivers/usb/device/usb_dc_nrfx.c",
+    "zephyr/subsys/bluetooth/controller/ll_sw/nordic/lll/lll.c",
+    "zephyr/subsys/bluetooth/services/bas.c"
+  ],
+  "unmodified_24g_library_sha256": "618309d96ca333f4ad6c190e300261513bc7e8bb6d41e979d54f9884d9b315d7",
+  "inverse_matrix_transform": {
+    "length_bytes": 596,
+    "entries": 114,
+    "known_good_address": "0x3012c",
+    "experimental_address": "0x3091c",
+    "identical": true
+  },
+  "firmware_version": "v1.0.91-cmdleft2",
+  "usb_bcdDevice_runtime": "0x0191",
+  "host_test": "Real Zephyr qsort + GPIO sort: v1 fails, v2 passes. 315 scenarios each for Zephyr, identity and reversed order.",
+  "stock_firmware_sha256": "b13e5c82545de4247189c179955aae9dae58cf2a0d267ca82cdfdda27f1eb18a",
+  "firmware_sha256": "9528a1c6ffcc1249659ddeec6ffa4d24e80b83cc625f47f1111007c0335ad2da",
+  "hardware_validation": "Requested chord reported working on one target keyboard; complete wireless and battery validation not recorded.",
+  "record_type": "Original build provenance, not a claim of a fresh or bit-for-bit reproducible build."
+}
