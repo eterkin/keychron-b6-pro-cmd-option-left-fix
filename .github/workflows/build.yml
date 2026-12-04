@@ -1,0 +1,33 @@
+name: Build Keychron B6 Pro Firmware
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies and Zephyr SDK 0.15.2
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends git cmake ninja-build gperf ccache dfu-util device-tree-compiler wget python3-dev python3-pip python3-setuptools python3-tk python3-wheel xz-utils file make gcc gcc-multilib g++-multilib libsdl2-dev libmagic1
+          pip3 install west
+          wget -q https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.15.2/zephyr-sdk-0.15.2_linux-x86_64_minimal.tar.gz
+          tar -xf zephyr-sdk-0.15.2_linux-x86_64_minimal.tar.gz
+          cd zephyr-sdk-0.15.2
+          ./setup.sh -t arm-zephyr-eabi -h -c
+
+      - name: Run build.sh
+        env:
+          ZEPHYR_SDK_INSTALL_DIR: ${{ github.workspace }}/zephyr-sdk-0.15.2
+        run: |
+          chmod +x build/build.sh
+          ./build/build.sh "${{ github.workspace }}/out" "firmware/zmk_b6pro25_us_v1.00_2508221111.uf2"
+
+      - name: Upload compiled firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: keychron-b6-pro-custom-uf2
+          path: ${{ github.workspace }}/out/b6pro25_pid076b_v1.0.91_cmdleft2.uf2
