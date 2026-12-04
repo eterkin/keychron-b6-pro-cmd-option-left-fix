@@ -12,7 +12,7 @@ fi
 mkdir -p "$workspace"
 workspace="$(cd "$workspace" && pwd)"
 git init -q "$workspace/zmk"
-git -C "$workspace/zmk" remote add origin https://github.com
+git -C "$workspace/zmk" remote add origin https://github.com/Keychron/zmk.git
 git -C "$workspace/zmk" fetch --depth=1 origin c284513085c005edf5f9a52b28c8090cc6ed01d2
 git -C "$workspace/zmk" checkout --detach FETCH_HEAD
 cd "$workspace/zmk"
