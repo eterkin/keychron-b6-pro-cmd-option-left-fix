@@ -26,19 +26,19 @@ index 1111111..2222222 100644
 +            bindings = <&kp LG(SPACE)>;
 +        };
 +        combo_win_snip4 {
-+            timeout-ms = <300>;
++            timeout-ms = <1000>;
 +            layers = <2>;
 +            key-positions = <97 79 25>; // left-of-space + LSHFT + 4
 +            bindings = <&kp LG(LS(S))>;
 +        };
 +        combo_win_snip5 {
-+            timeout-ms = <300>;
++            timeout-ms = <1000>;
 +            layers = <2>;
 +            key-positions = <97 79 26>; // left-of-space + LSHFT + 5
 +            bindings = <&kp LG(LS(S))>;
 +        };
 +        combo_win_snip3 {
-+            timeout-ms = <300>;
++            timeout-ms = <1000>;
 +            layers = <2>;
 +            key-positions = <97 79 24>; // left-of-space + LSHFT + 3
 +            bindings = <&kp LG(PSCRN)>;
