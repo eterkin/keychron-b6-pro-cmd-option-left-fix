@@ -2,12 +2,13 @@ diff --git a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf b/app/board
 index 2348e11..5a78e49 100644
 --- a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf
 +++ b/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf
-@@ -3,7 +3,7 @@ CONFIG_USB_DEVICE_PID=0x076B
+@@ -3,7 +3,8 @@ CONFIG_USB_DEVICE_PID=0x076B
  CONFIG_BT_DIS_PNP_VID=0x3434
  CONFIG_BT_DIS_PNP_PID=0x076B
  CONFIG_BT_DIS_PNP_VER=0x0101
 -CONFIG_BT_DIS_FW_REV_STR="v1.0.1"
 +CONFIG_BT_DIS_FW_REV_STR="v1.0.91-cmdleft2"
++CONFIG_ZMK_MOUSE=y
  CONFIG_BT_DIS_HW_REV_STR="v1.0.1"
  CONFIG_BT_DIS_SERIAL_NUMBER_STR="SN2025013114230078"
  
@@ -15,7 +16,15 @@ diff --git a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.keymap b/app/boa
 index 1111111..2222222 100644
 --- a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.keymap
 +++ b/app/boards/shields/keychron/b6n/us/keychron_b6_usn.keymap
-@@ -68,6 +68,30 @@
+@@ -1,6 +1,7 @@
+ #include <behaviors.dtsi>
+ #include <dt-bindings/zmk/keys.h>
+ #include <dt-bindings/zmk/bt.h>
++#include <dt-bindings/zmk/mouse.h>
+ #include <dt-bindings/zmk/outputs.h>
+ 
+ // #include <dt-bindings/zmk/rgb.h>
+@@ -68,6 +69,30 @@
              key-positions = <81 72>; //fn+x+l
              bindings = <&long_press_change 0 0>;
          };
@@ -46,7 +55,7 @@ index 1111111..2222222 100644
  /*        
          combo_b {
              timeout-ms = <1000>;
-@@ -208,12 +232,12 @@
+@@ -208,13 +233,13 @@
      //win
      	layer_two {
   		bindings = <
@@ -58,21 +67,37 @@ index 1111111..2222222 100644
      &kp CLCK 	&kp A 	&kp S 	&kp D 	&kp F 	&kp G 	&kp H 	&kp J 	&kp K 	&kp L 	&kp SEMI 	&kp SQT                 &kp RET               							&kp KP_N4 		&kp KP_N5 		&kp KP_N6                        //63+21-5
      &kp LSHFT           &kp Z 	&kp X 	&kp C 	&kp V 	&kp B 	&kp N 	&kp M 	&kp COMMA &kp DOT  &kp FSLH                 &kp RSHFT				&kp UP 					&kp KP_N1 		&kp KP_N2 		&kp KP_N3                        //79+21-5
 -    &kp LCTRL 	&kp LGUI &kp LALT                      &kp SPACE              		&kp RALT 	&kp RGUI 		&mo 3 		&kp RCTRL 	&kp LEFT 	&kp DOWN 	&kp RIGHT 	&kp KP_N0 						&kp KP_DOT  	&kp KP_ENTER
-+    &kp LGUI 	&kp LALT &kp LCTRL                      &kp SPACE              		&kp RALT 	&kp RGUI 		&mo 3 		&kp RCTRL 	&kp LEFT 	&kp DOWN 	&kp RIGHT 	&kp KP_N0 						&kp KP_DOT  	&kp KP_ENTER
++    &kp LGUI 	&lt 4 LALT &kp LCTRL                      &kp SPACE              		&kp RALT 	&kp RGUI 		&mo 3 		&kp RCTRL 	&kp LEFT 	&kp DOWN 	&kp RIGHT 	&kp KP_N0 						&kp KP_DOT  	&kp KP_ENTER
      //
      &none           &out OUT_BLE    &out OUT_24G    &out OUT_CHG    &out OUT_CHGD 
              >;
-@@ -222,8 +246,8 @@
+@@ -222,12 +247,26 @@
      //win
          layer_three {
          bindings = < 
                      //f1                    //f2                //f3            //f4            //f5                //f6            //f7            //f8            //f9        //f10       //f11               //f12                                                                                //f14        //f15       //f16      //f17
 -    &trans  &kp C_BRIGHTNESS_DEC    &kp C_BRIGHTNESS_INC    &uc LG(TAB)     &uc LG(E)           &kp C_AC_SEARCH     &uc LG(L)   &kp C_PREVIOUS  &kp C_PLAY_PAUSE    &kp C_NEXT  &kp C_MUTE  &kp C_VOLUME_DOWN   &kp C_VOLUME_UP     &uc LG(I)       &trans       &trans      &trans      &trans      &trans      &trans      &trans
--    &trans  &bt_pair_0 0 0          &bt_pair_1 0 0          &bt_pair_2 0 0  &bt_pair_3 0 0      &trans              &trans      &trans          &trans              &trans      &trans      &trans              &kp C_AL_CALC       &trans          &trans       &trans      &trans      &trans      &trans      &trans      &long_press_bootloader 0 0                                
 +    &trans  &kp C_BRIGHTNESS_DEC    &kp C_BRIGHTNESS_INC    &uc LG(TAB)     &uc LG(E)           &kp F5              &kp F6      &kp F7          &kp F8              &kp F9      &kp F10     &kp F11             &kp F12             &kp F13         &trans       &trans      &trans      &trans      &trans      &trans      &trans
-+    &trans  &bt_pair_0 0 0          &bt_pair_1 0 0          &bt_pair_2 0 0  &bt_pair_3 0 0      &trans              &trans      &trans          &trans              &trans      &trans      &trans              &kp C_AL_CALC       &kp DEL         &trans       &trans      &trans      &trans      &trans      &trans      &long_press_bootloader 0 0                                
+     &trans  &bt_pair_0 0 0          &bt_pair_1 0 0          &bt_pair_2 0 0  &bt_pair_3 0 0      &trans              &trans      &trans          &trans              &trans      &trans      &trans              &kp C_AL_CALC       &kp DEL         &trans       &trans      &trans      &trans      &trans      &trans      &long_press_bootloader 0 0                                
      &trans  &trans                  &trans                  &trans          &trans              &trans              &trans      &trans          &kp INS             &trans      &trans      &trans              &trans              &kp PSCRN       &trans       &trans      &trans      &trans      &trans      &trans      &trans   
      &trans  &trans                  &trans                  &trans          &trans              &trans              &trans      &trans          &trans              &trans      &trans      &trans              &trans                                                                   &trans          &trans          &trans
+     &trans                  &trans          &trans          &trans          &trans              &trans              &trans      &trans          &trans              &trans      &trans              &trans                      &trans                      &trans          &trans          &trans
+     &trans  &trans  &trans                                  &trans                                  &trans          &trans          &trans          &trans              &trans              &trans      &trans              &trans                                      &trans          &trans
++    &trans          &trans          &trans          &trans          &trans
++            >;
++        };
++    //win_alt_scroll
++        layer_four {
++        bindings = <
++    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
++    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
++    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
++    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
++    &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
++    &trans  &trans  &trans  &trans  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_RIGHT  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+     &trans          &trans          &trans          &trans          &trans
+             >;
+         };
 diff --git a/app/module/drivers/kscan/kscan_gpio_matrix.c b/app/module/drivers/kscan/kscan_gpio_matrix.c
 index a8a0db3..a41b047 100644
 --- a/app/module/drivers/kscan/kscan_gpio_matrix.c
