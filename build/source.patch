@@ -46,7 +46,7 @@ index 1111111..2222222 100644
  /*        
          combo_b {
              timeout-ms = <1000>;
-@@ -208,14 +232,14 @@
+@@ -208,12 +232,12 @@
      //win
      	layer_two {
   		bindings = <
@@ -62,7 +62,7 @@ index 1111111..2222222 100644
      //
      &none           &out OUT_BLE    &out OUT_24G    &out OUT_CHG    &out OUT_CHGD 
              >;
-@@ -222,7 +246,7 @@
+@@ -222,8 +246,8 @@
      //win
          layer_three {
          bindings = < 
