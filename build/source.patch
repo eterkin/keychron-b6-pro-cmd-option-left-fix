@@ -1,207 +1,134 @@
-diff --git a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf b/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf
-index 2348e11..5a78e49 100644
---- a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf
-+++ b/app/boards/shields/keychron/b6n/us/keychron_b6_usn.conf
-@@ -3,7 +3,7 @@ CONFIG_USB_DEVICE_PID=0x076B
- CONFIG_BT_DIS_PNP_VID=0x3434
- CONFIG_BT_DIS_PNP_PID=0x076B
- CONFIG_BT_DIS_PNP_VER=0x0101
--CONFIG_BT_DIS_FW_REV_STR="v1.0.1"
-+CONFIG_BT_DIS_FW_REV_STR="v1.0.91-cmdleft2"
- CONFIG_BT_DIS_HW_REV_STR="v1.0.1"
- CONFIG_BT_DIS_SERIAL_NUMBER_STR="SN2025013114230078"
- 
 diff --git a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.keymap b/app/boards/shields/keychron/b6n/us/keychron_b6_usn.keymap
-index 1111111..2222222 100644
 --- a/app/boards/shields/keychron/b6n/us/keychron_b6_usn.keymap
 +++ b/app/boards/shields/keychron/b6n/us/keychron_b6_usn.keymap
-@@ -1,5 +1,6 @@
- #include <behaviors.dtsi>
- #include <dt-bindings/zmk/keys.h>
-+#include <dt-bindings/zmk/mouse.h>
+@@ -9,6 +9,7 @@
+ #include <dt-bindings/zmk/rgb.h>
  #include <dt-bindings/zmk/bt.h>
  #include <dt-bindings/zmk/outputs.h>
- #include <dt-bindings/zmk/rgb.h>
-@@ -68,6 +69,30 @@
-             key-positions = <81 72>; //fn+x+l
-             bindings = <&long_press_change 0 0>;
-         };
-+        combo_win_lang {
-+            timeout-ms = <450>;
-+            layers = <2>;
-+            key-positions = <97 98>; // left-of-space + SPACE
-+            bindings = <&kp LG(SPACE)>;
-+        };
-+        combo_win_snip4 {
-+            timeout-ms = <1000>;
-+            layers = <2>;
-+            key-positions = <97 79 25>; // left-of-space + LSHFT + 4
-+            bindings = <&kp LG(LS(S))>;
-+        };
-+        combo_win_snip5 {
-+            timeout-ms = <1000>;
-+            layers = <2>;
-+            key-positions = <97 79 26>; // left-of-space + LSHFT + 5
-+            bindings = <&kp LG(LS(S))>;
-+        };
-+        combo_win_snip3 {
-+            timeout-ms = <1000>;
-+            layers = <2>;
-+            key-positions = <97 79 24>; // left-of-space + LSHFT + 3
-+            bindings = <&kp LG(PSCRN)>;
-+        };
- /*        
-         combo_b {
-             timeout-ms = <1000>;
-@@ -208,29 +233,40 @@
-     //win
++#include <dt-bindings/zmk/pointing.h>
+ // &main_encoder {
+ //     status = "okay";
+ // };
+@@ -205,6 +206,74 @@
+         label ="user_custom";
+         #binding-cells =<1>;
+     };
++    ZMK_MACRO(mac_lang_macro,
++        wait-ms = <0>;
++        tap-ms = <450>;
++        bindings = <&macro_press &kp LGUI>, <&macro_tap &kp SPACE>, <&macro_release &kp LGUI>;
++    )
++    ZMK_MACRO(mac_ss3_macro,
++        wait-ms = <0>;
++        tap-ms = <1000>;
++        bindings = <&macro_press &kp LGUI &kp LSHFT>, <&macro_tap &kp N3>, <&macro_release &kp LSHFT &kp LGUI>;
++    )
++    ZMK_MACRO(mac_ss4_macro,
++        wait-ms = <0>;
++        tap-ms = <1000>;
++        bindings = <&macro_press &kp LGUI &kp LSHFT>, <&macro_tap &kp N4>, <&macro_release &kp LSHFT &kp LGUI>;
++    )
++    ZMK_MACRO(mac_ss5_macro,
++        wait-ms = <0>;
++        tap-ms = <1000>;
++        bindings = <&macro_press &kp LGUI &kp LSHFT>, <&macro_tap &kp N5>, <&macro_release &kp LSHFT &kp LGUI>;
++    )
++    mac_lang: mac_lang {
++        compatible = "zmk,behavior-mod-morph";
++        #binding-cells = <0>;
++        bindings = <&kp SPACE>, <&mac_lang_macro>;
++        mods = <(MOD_LGUI|MOD_RGUI)>;
++    };
++    mac_ss3: mac_ss3 {
++        compatible = "zmk,behavior-mod-morph";
++        #binding-cells = <0>;
++        bindings = <&kp N3>, <&mac_ss3_macro>;
++        mods = <(MOD_LGUI|MOD_RGUI)>;
++    };
++    mac_ss4: mac_ss4 {
++        compatible = "zmk,behavior-mod-morph";
++        #binding-cells = <0>;
++        bindings = <&kp N4>, <&mac_ss4_macro>;
++        mods = <(MOD_LGUI|MOD_RGUI)>;
++    };
++    mac_ss5: mac_ss5 {
++        compatible = "zmk,behavior-mod-morph";
++        #binding-cells = <0>;
++        bindings = <&kp N5>, <&mac_ss5_macro>;
++        mods = <(MOD_LGUI|MOD_RGUI)>;
++    };
++    alt_scr_left: alt_scr_left {
++        compatible = "zmk,behavior-mod-morph";
++        #binding-cells = <0>;
++        bindings = <&kp LEFT>, <&msc SCRL_LEFT>;
++        mods = <(MOD_LALT)>;
++    };
++    alt_scr_right: alt_scr_right {
++        compatible = "zmk,behavior-mod-morph";
++        #binding-cells = <0>;
++        bindings = <&kp RIGHT>, <&msc SCRL_RIGHT>;
++        mods = <(MOD_LALT)>;
++    };
++    alt_scr_down: alt_scr_down {
++        compatible = "zmk,behavior-mod-morph";
++        #binding-cells = <0>;
++        bindings = <&kp DOWN>, <&msc SCRL_DOWN>;
++        mods = <(MOD_LALT)>;
++    };
++    alt_scr_up: alt_scr_up {
++        compatible = "zmk,behavior-mod-morph";
++        #binding-cells = <0>;
++        bindings = <&kp UP>, <&msc SCRL_UP>;
++        mods = <(MOD_LALT)>;
++    };
+ 	keymap {
+     	compatible = "zmk,keymap";
+             //mac
+@@ -212,11 +281,11 @@
+         bindings = <
+                         //f1                    //f2                //f3                                    //f4                //f5                //f6            //f7            //f8            //f9        //f10       //f11               //f12               //f13                                                    //f14                   //f15                            //f16               //f17
+     &kp ESC     &kp C_BRIGHTNESS_DEC    &kp C_BRIGHTNESS_INC    &kp C_AC_DESKTOP_SHOW_ALL_WINDOWS   &kp  C_AC_MAC_LAUNCH    &kp C_AC_SEARCH     &kp C_AL_LOCK   &kp C_PREVIOUS  &kp C_PLAY_PAUSE    &kp C_NEXT  &kp C_MUTE  &kp C_VOLUME_DOWN   &kp C_VOLUME_UP     &uc LG(COMMA)  &uc LG(LS(N4))    &kp SLCK    &kp PAUS    &kp C_AC_SEARCH     &kp C_AC_DESKTOP_SHOW_ALL_WINDOWS       &uc LC(LEFT)        &uc LC(RIGHT) 
+-    &kp GRAVE   &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0      &kp MINUS   &kp EQUAL   &kp BSPC    &kp INS     &kp HOME    &kp PG_UP   &kp KP_NLCK     &kp KP_SLASH    &kp KP_ASTERISK &kp KP_MINUS            
++    &kp GRAVE   &kp N1  &kp N2  &mac_ss3  &mac_ss4  &mac_ss5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0      &kp MINUS   &kp EQUAL   &kp BSPC    &kp INS     &kp HOME    &kp PG_UP   &kp KP_NLCK     &kp KP_SLASH    &kp KP_ASTERISK &kp KP_MINUS
+     &kp TAB     &kp Q   &kp W   &kp E   &kp R   &kp T   &kp Y   &kp U   &kp I   &kp O   &kp P       &kp LBKT    &kp RBKT    &kp BSLH    &kp DEL     &kp END     &kp PG_DN   &kp KP_N7       &kp KP_N8       &kp KP_N9       &kp KP_PLUS   
+     &kp CLCK    &kp A   &kp S   &kp D   &kp F   &kp G   &kp H   &kp J   &kp K   &kp L   &kp SEMI    &kp SQT                 &kp RET                                         &kp KP_N4       &kp KP_N5       &kp KP_N6
+-    &kp LSHFT           &kp Z   &kp X   &kp C   &kp V   &kp B   &kp N   &kp M   &kp COMMA &kp DOT  &kp FSLH                 &kp RSHFT               &kp UP                  &kp KP_N1       &kp KP_N2       &kp KP_N3
+-    &kp LCTRL   &uc LALT &uc LCMD                       &kp SPACE                   &uc RCMD    &uc RALT        &mo 1       &kp RCTRL   &kp LEFT    &kp DOWN    &kp RIGHT   &kp KP_N0                       &kp KP_DOT      &kp KP_ENTER
++    &kp LSHFT           &kp Z   &kp X   &kp C   &kp V   &kp B   &kp N   &kp M   &kp COMMA &kp DOT  &kp FSLH                 &kp RSHFT               &alt_scr_up             &kp KP_N1       &kp KP_N2       &kp KP_N3
++    &kp LCTRL   &uc LALT &uc LCMD                       &mac_lang                   &uc RCMD    &uc RALT        &mo 1       &kp RCTRL   &alt_scr_left &alt_scr_down &alt_scr_right &kp KP_N0                    &kp KP_DOT      &kp KP_ENTER
+     //
+     &mo 2           &out OUT_BLE    &out OUT_24G    &out OUT_CHG    &out OUT_CHGD 
+             >;
+@@ -225,7 +294,7 @@
+         layer_one  {
+         bindings = < 
+     &trans  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10     &kp F11     &kp F12     &kp F13     &trans  &trans      &trans  &trans  &trans      &trans      &trans 
+-    &trans  &bt_pair_0 0 0  &bt_pair_1 0 0  &bt_pair_2 0 0  &bt_pair_3 0 0  &trans  &trans  &trans  &trans  &trans  &trans      &trans      &kp C_AC_SEARCH      &trans      &trans  &trans  &trans      &trans          &trans          &trans          &trans            
++    &trans  &bt_pair_0 0 0  &bt_pair_1 0 0  &bt_pair_2 0 0  &bt_pair_3 0 0  &trans  &trans  &trans  &trans  &trans  &trans      &trans      &kp C_AC_SEARCH      &kp DEL     &trans  &trans  &trans      &trans          &trans          &trans          &trans
+     &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp INS &trans  &trans      &trans      &trans      &uc LG(LS(N4))      &trans  &trans  &trans      &trans          &trans          &trans          &trans   
+     &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans      &trans                  &trans                                  &trans          &trans          &trans
+     &trans          &trans  &trans  &trans  &trans  &out OUT_BAT  &trans  &trans  &trans  &trans      &trans                  &uc LC(LG(SPACE))           &kp PG_UP               &trans          &trans          &trans
+@@ -237,11 +306,11 @@
      	layer_two {
   		bindings = <
--    &kp ESC 	&kp F1 	&kp F2 	&kp F3 	&kp F4 	&kp F5 	&kp F6 	&kp F7 	&kp F8 	&kp F9 	&kp F10 	&kp F11 	&kp F12 	&kp F13     &kp PSCRN   &kp SLCK    &kp PAUS    &kp C_AL_CALC   &uc LG(TAB)        &uc LG(LC(LEFT))  &uc LG(LC(RIGHT))  //21
+     &kp ESC 	&kp F1 	&kp F2 	&kp F3 	&kp F4 	&kp F5 	&kp F6 	&kp F7 	&kp F8 	&kp F9 	&kp F10 	&kp F11 	&kp F12 	&kp F13     &kp PSCRN   &kp SLCK    &kp PAUS    &kp C_AL_CALC   &uc LG(TAB)        &uc LG(LC(LEFT))  &uc LG(LC(RIGHT))  //21
 -    &kp GRAVE	&kp N1 	&kp N2 	&kp N3 	&kp N4 	&kp N5 	&kp N6 	&kp N7 	&kp N8 	&kp N9 	&kp N0 		&kp MINUS 	&kp EQUAL 	&kp BSPC 	&kp INS 	&kp HOME 	&kp PG_UP 	&kp KP_NLCK 	&kp KP_SLASH 	&kp KP_ASTERISK &kp KP_MINUS     //42       
-+    &kp ESC 	&kp F1 	&kp F2 	&kp F3 	&kp F4 	&kp F20 &kp LG(LA(K)) 	&kp C_PREVIOUS 	&kp C_PLAY_PAUSE 	&kp C_NEXT 	&kp C_MUTE 	&kp C_VOLUME_DOWN 	&kp C_VOLUME_UP 	&kp LG(L)     &kp PSCRN   &kp SLCK    &kp PAUS    &kp C_AL_CALC   &uc LG(TAB)        &uc LG(LC(LEFT))  &uc LG(LC(RIGHT))  //21
-+    &kp GRAVE	&kp N1 	&kp N2 	&kp N3 	&kp N4 	&kp N5 	&kp N6 	&kp N7 	&kp N8 	&kp N9 	&kp N0 		&kp MINUS 	&kp EQUAL 	&kp BSPC 	&kp LG(SPACE) 	&kp HOME 	&kp PG_UP 	&kp KP_NLCK 	&kp KP_SLASH 	&kp KP_ASTERISK &kp KP_MINUS     //42       
++    &kp GRAVE	&kp N1 	&kp N2 	&mac_ss3 	&mac_ss4 	&mac_ss5 	&kp N6 	&kp N7 	&kp N8 	&kp N9 	&kp N0 		&kp MINUS 	&kp EQUAL 	&kp BSPC 	&kp INS 	&kp HOME 	&kp PG_UP 	&kp KP_NLCK 	&kp KP_SLASH 	&kp KP_ASTERISK &kp KP_MINUS     //42
      &kp TAB 	&kp Q 	&kp W 	&kp E 	&kp R 	&kp T 	&kp Y 	&kp U 	&kp I 	&kp O 	&kp P 		&kp LBKT 	&kp RBKT 	&kp BSLH 	&kp DEL 	&kp END 	&kp PG_DN 	&kp KP_N7 		&kp KP_N8 		&kp KP_N9       &kp KP_PLUS      //63
      &kp CLCK 	&kp A 	&kp S 	&kp D 	&kp F 	&kp G 	&kp H 	&kp J 	&kp K 	&kp L 	&kp SEMI 	&kp SQT                 &kp RET               							&kp KP_N4 		&kp KP_N5 		&kp KP_N6                        //63+21-5
-     &kp LSHFT           &kp Z 	&kp X 	&kp C 	&kp V 	&kp B 	&kp N 	&kp M 	&kp COMMA &kp DOT  &kp FSLH                 &kp RSHFT				&kp UP 					&kp KP_N1 		&kp KP_N2 		&kp KP_N3                        //79+21-5
+-    &kp LSHFT           &kp Z 	&kp X 	&kp C 	&kp V 	&kp B 	&kp N 	&kp M 	&kp COMMA &kp DOT  &kp FSLH                 &kp RSHFT				&kp UP 					&kp KP_N1 		&kp KP_N2 		&kp KP_N3                        //79+21-5
 -    &kp LCTRL 	&kp LGUI &kp LALT                      &kp SPACE              		&kp RALT 	&kp RGUI 		&mo 3 		&kp RCTRL 	&kp LEFT 	&kp DOWN 	&kp RIGHT 	&kp KP_N0 						&kp KP_DOT  	&kp KP_ENTER
-+    &kp LGUI 	&lt 4 LALT &kp LCTRL                      &kp SPACE              		&kp RALT 	&kp RGUI 		&mo 3 		&kp RCTRL 	&kp LEFT 	&kp DOWN 	&kp RIGHT 	&kp KP_N0 						&kp KP_DOT  	&kp KP_ENTER
++    &kp LSHFT           &kp Z 	&kp X 	&kp C 	&kp V 	&kp B 	&kp N 	&kp M 	&kp COMMA &kp DOT  &kp FSLH                 &kp RSHFT				&alt_scr_up 				&kp KP_N1 		&kp KP_N2 		&kp KP_N3                        //79+21-5
++    &kp LCTRL 	&kp LALT &kp LGUI                      &mac_lang              		&kp RGUI 	&kp RALT 		&mo 3 		&kp RCTRL 	&alt_scr_left 	&alt_scr_down 	&alt_scr_right 	&kp KP_N0 						&kp KP_DOT  	&kp KP_ENTER
      //
      &none           &out OUT_BLE    &out OUT_24G    &out OUT_CHG    &out OUT_CHGD 
              >;
-         };
-     //win
-         layer_three {
+@@ -251,7 +320,7 @@
          bindings = < 
                      //f1                    //f2                //f3            //f4            //f5                //f6            //f7            //f8            //f9        //f10       //f11               //f12                                                                                //f14        //f15       //f16      //f17
--    &trans  &kp C_BRIGHTNESS_DEC    &kp C_BRIGHTNESS_INC    &uc LG(TAB)     &uc LG(E)           &kp C_AC_SEARCH     &uc LG(L)   &kp C_PREVIOUS  &kp C_PLAY_PAUSE    &kp C_NEXT  &kp C_MUTE  &kp C_VOLUME_DOWN   &kp C_VOLUME_UP     &uc LG(I)       &trans       &trans      &trans      &trans      &trans      &trans      &trans
+     &trans  &kp C_BRIGHTNESS_DEC    &kp C_BRIGHTNESS_INC    &uc LG(TAB)     &uc LG(E)           &kp C_AC_SEARCH     &uc LG(L)   &kp C_PREVIOUS  &kp C_PLAY_PAUSE    &kp C_NEXT  &kp C_MUTE  &kp C_VOLUME_DOWN   &kp C_VOLUME_UP     &uc LG(I)       &trans       &trans      &trans      &trans      &trans      &trans      &trans
 -    &trans  &bt_pair_0 0 0          &bt_pair_1 0 0          &bt_pair_2 0 0  &bt_pair_3 0 0      &trans              &trans      &trans          &trans              &trans      &trans      &trans              &kp C_AL_CALC       &trans          &trans       &trans      &trans      &trans      &trans      &trans      &long_press_bootloader 0 0                                
-+    &trans  &kp C_BRIGHTNESS_DEC    &kp C_BRIGHTNESS_INC    &uc LG(TAB)     &uc LG(E)           &kp F5              &kp F6      &kp F7          &kp F8              &kp F9      &kp F10     &kp F11             &kp F12             &kp F13         &trans       &trans      &trans      &trans      &trans      &trans      &trans
-+    &trans  &bt_pair_0 0 0          &bt_pair_1 0 0          &bt_pair_2 0 0  &bt_pair_3 0 0      &trans              &trans      &trans          &trans              &trans      &trans      &trans              &kp C_AL_CALC       &kp DEL         &trans       &trans      &trans      &trans      &trans      &trans      &long_press_bootloader 0 0                                
++    &trans  &bt_pair_0 0 0          &bt_pair_1 0 0          &bt_pair_2 0 0  &bt_pair_3 0 0      &trans              &trans      &trans          &trans              &trans      &trans      &trans              &kp C_AL_CALC       &kp DEL         &trans       &trans      &trans      &trans      &trans      &trans      &long_press_bootloader 0 0
      &trans  &trans                  &trans                  &trans          &trans              &trans              &trans      &trans          &kp INS             &trans      &trans      &trans              &trans              &kp PSCRN       &trans       &trans      &trans      &trans      &trans      &trans      &trans   
      &trans  &trans                  &trans                  &trans          &trans              &trans              &trans      &trans          &trans              &trans      &trans      &trans              &trans                                                                   &trans          &trans          &trans
-     &trans                          &trans                  &trans          &trans              &trans              &trans      &trans          &trans              &trans      &trans      &trans              &trans                  &trans                                           &trans          &trans          &trans
-     &trans  &trans                  &trans                                  &trans                                                  &trans      &trans              &trans      &trans      &trans              &trans                  &trans                  &trans                                  &trans          &trans
-     //
-     &trans          &trans          &trans          &trans          &trans
-             >;
-         };
-+        layer_four {
-+        bindings = <
-+    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-+    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-+    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-+    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans                          &trans  &trans  &trans
-+    &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans          &msc SCRL_UP            &trans  &trans  &trans
-+    &trans  &trans  &trans                  &trans                  &trans  &trans  &trans  &trans  &msc SCRL_LEFT &msc SCRL_DOWN &msc SCRL_RIGHT &trans          &trans  &trans
-+    &trans  &trans  &trans  &trans  &trans
-+            >;
-+        };
-     };
- };
-diff --git a/app/module/drivers/kscan/kscan_gpio_matrix.c b/app/module/drivers/kscan/kscan_gpio_matrix.c
-index a8a0db3..a41b047 100644
---- a/app/module/drivers/kscan/kscan_gpio_matrix.c
-+++ b/app/module/drivers/kscan/kscan_gpio_matrix.c
-@@ -299,7 +299,42 @@ extern uint8_t caps_alt_del_pressed;
- extern bool fix_ctrl_shift_tab_en;
- extern uint8_t ctrl_shift_tab_pressed;
- extern bool fix_option_cmd_left;
--bool fix_caps_alt_del_check(uint8_t row,uint8_t col)
-+#if defined(CONFIG_SHIELD_KEYCHRON_B6_US_N)
-+BUILD_ASSERT(CONFIG_USB_DEVICE_VID == 0x3434 && CONFIG_USB_DEVICE_PID == 0x076B,
-+             "B6 Pro 2025 ANSI ghost exception requires USB 3434:076B");
-+extern bool keyboard_os_is_mac(void);
-+
-+/* This diode-less rectangle cannot distinguish Left from Page Down. Only
-+ * prefer Left when both left modifiers were already reported, in Mac mode,
-+ * and no other matrix keys are sensed. All other ghosts retain protection.
-+ * rows[] is indexed by column; bits follow the sorted input list, not
-+ * devicetree row numbers. Translate the two rows through that list.
-+ */
-+static bool b6_usn_option_cmd_left_check(const struct device *dev) {
-+    const struct kscan_matrix_config *config = dev->config;
-+    const struct kscan_matrix_data *data = dev->data;
-+    if (!keyboard_os_is_mac() || config->rows != 8 || config->cols != 18 ||
-+        config->diode_direction != KSCAN_COL2ROW || data->inputs.len != 8) {
-+        return false;
-+    }
-+    uint32_t rectangle_rows = 0;
-+    for (size_t input = 0; input < data->inputs.len; input++) {
-+        const size_t row = data->inputs.gpios[input].index;
-+        if (row == 3 || row == 6) {
-+            rectangle_rows |= BIT(input);
-+        }
-+    }
-+    for (size_t col = 0; col < config->cols; col++) {
-+        const uint32_t expected = (col == 10 || col == 17) ? rectangle_rows : 0;
-+        if (data->rows[col] != expected) {
-+            return false;
-+        }
-+    }
-+    return true;
-+}
-+#endif
-+
-+bool fix_caps_alt_del_check(const struct device *dev, uint8_t row,uint8_t col)
- {
-     bool ret = false;
-     if(fix_caps_alt_del_en)
-@@ -362,7 +397,11 @@ bool fix_caps_alt_del_check(uint8_t row,uint8_t col)
-     }
-     else if(fix_option_cmd_left)
-     {
--        if(row==3 && col==17) //OUT left
-+        if(row==3 && col==17 //OUT left
-+#if defined(CONFIG_SHIELD_KEYCHRON_B6_US_N)
-+           && b6_usn_option_cmd_left_check(dev)
-+#endif
-+        )
-         {
-             LOG_ERR("fix_option_cmd_left_check send r:%d,c:%d",row,col);
-             ret = true;
-@@ -469,7 +508,7 @@ static int kscan_matrix_read(const struct device *dev) {
-                         SET_BIT(prev_ghosted_keys,index);
-                         LOG_ERR("skip index:%d,r:%d,c:%d,count:%d",index,r,c,ghost_count);
-                     #ifdef CONFIG_EN_FIX_CAPS_ALT_DEL  
--                        if(fix_caps_alt_del_check(r,c))
-+                        if(fix_caps_alt_del_check(dev,r,c))
-                         {
-                             CLEAR_BIT(prev_ghosted_keys,index);
-                             LOG_ERR("fix_caps_alt_del_en send index:%d,r:%d,c:%d",index,r,c);
-diff --git a/app/src/version.h b/app/src/version.h
-index 948bc98..1aea124 100644
---- a/app/src/version.h
-+++ b/app/src/version.h
-@@ -52,7 +52,7 @@
- #elif CONFIG_SHIELD_KEYCHRON_B6_US_N
- #define VERSION_MAJOR   1
- #define VERSION_MINOR   0
--#define PATCHLEVEL  	1
-+#define PATCHLEVEL  	91
- #elif CONFIG_SHIELD_KEYCHRON_B6_JIS_N
- #define VERSION_MAJOR   1
- #define VERSION_MINOR   0
-@@ -67,7 +67,11 @@
- #define PATCHLEVEL  	0
- #endif 
- #define VERSION_TWEAK   0
-+#if CONFIG_SHIELD_KEYCHRON_B6_US_N
-+#define EXTRAVERSION   "cmdleft2"
-+#else
- #define EXTRAVERSION   "ZK"
-+#endif
- 
- #define ZMK_VERSION  (VERSION_MAJOR<<16| VERSION_MINOR<<8 | PATCHLEVEL)//0x00010209
- // #define VIA_FIRMWARE_VERSION ZMK_VERSION
-diff --git a/app/boards/shields/keychron/Kconfig.shield b/app/boards/shields/keychron/Kconfig.shield
-new file mode 100644
-index 0000000..ea4dd4b
---- /dev/null
-+++ b/app/boards/shields/keychron/Kconfig.shield
-@@ -0,0 +1,5 @@
-+# SPDX-License-Identifier: MIT
-+
-+# Zephyr 3.2 discovers Kconfig.shield only one directory below shields/.
-+# Load the existing B6 Pro 2025 ANSI definition from its nested directory.
-+rsource "b6n/us/Kconfig.shield"
+     &trans                          &trans                  &trans          &trans              &trans              &out OUT_BAT&trans          &trans              &trans      &trans      &trans              &uc LG(DOT)                                      &kp PG_UP               &trans          &trans          &trans
