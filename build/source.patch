@@ -21,8 +21,8 @@ index 1111111..2222222 100644
  #include <dt-bindings/zmk/bt.h>
 +#include <dt-bindings/zmk/mouse.h>
  #include <dt-bindings/zmk/outputs.h>
- #include <dt-bindings/zmk/keys.h>
- 
+ #include <dt-bindings/zmk/rgb.h>
+ #include <dt-bindings/zmk/ext_power.h>
 @@ -68,6 +69,30 @@
              key-positions = <81 72>; //fn+x+l
              bindings = <&long_press_change 0 0>;
@@ -70,7 +70,7 @@ index 1111111..2222222 100644
      //
      &none           &out OUT_BLE    &out OUT_24G    &out OUT_CHG    &out OUT_CHGD 
              >;
-@@ -222,12 +247,26 @@
+@@ -222,13 +247,27 @@
      //win
          layer_three {
          bindings = < 
@@ -81,23 +81,19 @@ index 1111111..2222222 100644
 +    &trans  &bt_pair_0 0 0          &bt_pair_1 0 0          &bt_pair_2 0 0  &bt_pair_3 0 0      &trans              &trans      &trans          &trans              &trans      &trans      &trans              &kp C_AL_CALC       &kp DEL         &trans       &trans      &trans      &trans      &trans      &trans      &long_press_bootloader 0 0                                
      &trans  &trans                  &trans                  &trans          &trans              &trans              &trans      &trans          &kp INS             &trans      &trans      &trans              &trans              &kp PSCRN       &trans       &trans      &trans      &trans      &trans      &trans      &trans   
      &trans  &trans                  &trans                  &trans          &trans              &trans              &trans      &trans          &trans              &trans      &trans      &trans              &trans                                                                   &trans          &trans          &trans
-     &trans                          &trans                  &trans          &trans              &trans              &trans      &trans          &trans              &trans      &trans      &trans              &trans                  &trans                                          &trans          &trans          &trans
-     &trans  &trans                  &trans                                  &trans                                  &trans      &trans          &trans              &trans      &trans      &trans              &trans                  &trans                                                          &trans          &trans   
-     //
-     &trans  &trans                  &trans                  &trans          &trans
+     &trans                  &trans          &trans          &trans          &trans              &trans              &trans      &trans          &trans              &trans      &trans              &trans              &trans                                                                   &trans          &trans          &trans
+     &trans  &trans          &trans                                          &trans                                  &trans      &trans          &trans              &trans      &trans              &trans              &trans              &trans                                                          &trans          &trans
+     &trans  &trans          &trans          &trans          &trans
              >;
          };
-+
-+    //win_alt_scroll
 +        layer_four {
 +        bindings = <
 +    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 +    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 +    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-+    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LA(RET)     &trans  &trans  &trans  &trans  &trans  &trans
-+    &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &msc SCRL_UP    &trans  &trans  &trans
-+    &trans  &trans  &trans                  &trans                  &trans  &trans  &trans  &trans  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_RIGHT &trans  &trans  &trans
-+    //
++    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
++    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
++    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_RIGHT  &trans  &trans  &trans
 +    &trans  &trans  &trans  &trans  &trans
 +            >;
 +        };
